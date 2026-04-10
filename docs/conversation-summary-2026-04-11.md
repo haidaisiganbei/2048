@@ -1,7 +1,7 @@
 # 2048 项目协作会话整理
 
 整理日期：2026-04-11  
-项目路径：`/Users/lyj/code/2048`
+项目路径：`..`
 
 ## 说明
 
@@ -78,7 +78,7 @@
 
 产品经理子代理的交付结果：
 
-- 成功新增 [product-plan.md](/Users/lyj/code/2048/docs/product-plan.md)
+- 成功新增 [product-plan.md](../docs/product-plan.md)
 - 明确了以下关键验收标准：
   - 开局自动生成 2 个方块，`Score=0`
   - 支持键盘方向键与移动端滑动
@@ -103,13 +103,13 @@
 前端子代理的初次交付结果：
 
 - 新增和实现了以下文件：
-  - [index.html](/Users/lyj/code/2048/index.html)
-  - [styles.css](/Users/lyj/code/2048/styles.css)
-  - [game.js](/Users/lyj/code/2048/src/game.js)
-  - [main.js](/Users/lyj/code/2048/src/main.js)
-  - [game.test.js](/Users/lyj/code/2048/tests/game.test.js)
-  - [package.json](/Users/lyj/code/2048/package.json)
-  - [README.md](/Users/lyj/code/2048/README.md)
+  - [index.html](../index.html)
+  - [styles.css](../styles.css)
+  - [game.js](../src/game.js)
+  - [main.js](../src/main.js)
+  - [game.test.js](../tests/game.test.js)
+  - [package.json](../package.json)
+  - [README.md](../README.md)
 - 自测结论：
   - `npm test` 通过
   - 语法检查通过
@@ -121,13 +121,13 @@
 
 第一阶段：编写验收清单
 
-- 输出 [qa-acceptance-checklist.md](/Users/lyj/code/2048/docs/qa-acceptance-checklist.md)
+- 输出 [qa-acceptance-checklist.md](../docs/qa-acceptance-checklist.md)
 - 覆盖功能正确性、移动端手势、可访问性、胜负边界和冒烟回归
 
 第二阶段：执行验收
 
 - 自动化测试执行通过
-- 生成 [qa-test-report.md](/Users/lyj/code/2048/docs/qa-test-report.md)
+- 生成 [qa-test-report.md](../docs/qa-test-report.md)
 - 报告指出：
   - 自动化测试通过
   - GUI 与触控环境缺失，导致手工交互项在当前环境无法完整验证
@@ -151,17 +151,17 @@
 
 针对“达成 2048 且同一步进入死局”的情况，主代理：
 
-- 抽离出 [ui-state.js](/Users/lyj/code/2048/src/ui-state.js)
+- 抽离出 [ui-state.js](../src/ui-state.js)
 - 统一管理胜利、继续、失败三类弹层逻辑
-- 补充了对应测试 [ui-state.test.js](/Users/lyj/code/2048/tests/ui-state.test.js)
+- 补充了对应测试 [ui-state.test.js](../tests/ui-state.test.js)
 
 ### 2. 手势修复
 
 针对多指触控下的误判问题，主代理：
 
-- 抽离出 [gesture.js](/Users/lyj/code/2048/src/gesture.js)
+- 抽离出 [gesture.js](../src/gesture.js)
 - 显式追踪活动指针 `pointerId`
-- 补充了对应测试 [gesture.test.js](/Users/lyj/code/2048/tests/gesture.test.js)
+- 补充了对应测试 [gesture.test.js](../tests/gesture.test.js)
 
 ### 3. 布局修复
 
@@ -170,12 +170,12 @@
 - 调整棋盘外层布局宽度
 - 去除动画关键帧对定位的干扰
 - 修正错误的格子尺寸公式
-- 引入 [layout.js](/Users/lyj/code/2048/src/layout.js) 做稳定像素布局计算
-- 引入 [board-metrics.js](/Users/lyj/code/2048/src/board-metrics.js) 读取棋盘实际像素间隙
-- 在 [main.js](/Users/lyj/code/2048/src/main.js) 中改为基于真实像素重算 `left/top/width/height`
+- 引入 [layout.js](../src/layout.js) 做稳定像素布局计算
+- 引入 [board-metrics.js](../src/board-metrics.js) 读取棋盘实际像素间隙
+- 在 [main.js](../src/main.js) 中改为基于真实像素重算 `left/top/width/height`
 - 补充布局相关测试：
-  - [layout.test.js](/Users/lyj/code/2048/tests/layout.test.js)
-  - [board-metrics.test.js](/Users/lyj/code/2048/tests/board-metrics.test.js)
+  - [layout.test.js](../tests/layout.test.js)
+  - [board-metrics.test.js](../tests/board-metrics.test.js)
 
 ## 四、最终状态整理
 
@@ -195,12 +195,12 @@
 
 ## 五、相关文件索引
 
-- [product-plan.md](/Users/lyj/code/2048/docs/product-plan.md)
-- [qa-acceptance-checklist.md](/Users/lyj/code/2048/docs/qa-acceptance-checklist.md)
-- [qa-test-report.md](/Users/lyj/code/2048/docs/qa-test-report.md)
-- [main.js](/Users/lyj/code/2048/src/main.js)
-- [game.js](/Users/lyj/code/2048/src/game.js)
-- [gesture.js](/Users/lyj/code/2048/src/gesture.js)
-- [ui-state.js](/Users/lyj/code/2048/src/ui-state.js)
-- [layout.js](/Users/lyj/code/2048/src/layout.js)
-- [board-metrics.js](/Users/lyj/code/2048/src/board-metrics.js)
+- [product-plan.md](../docs/product-plan.md)
+- [qa-acceptance-checklist.md](../docs/qa-acceptance-checklist.md)
+- [qa-test-report.md](../docs/qa-test-report.md)
+- [main.js](../src/main.js)
+- [game.js](../src/game.js)
+- [gesture.js](../src/gesture.js)
+- [ui-state.js](../src/ui-state.js)
+- [layout.js](../src/layout.js)
+- [board-metrics.js](../src/board-metrics.js)

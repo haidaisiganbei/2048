@@ -88,6 +88,67 @@ button {
   padding: clamp(24px, 5vw, 48px) 0 clamp(40px, 6vw, 72px);
 }
 
+.page-topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(100%, 420px);
+  padding: 12px 16px;
+  border-radius: 999px;
+  color: var(--ink-strong);
+  text-decoration: none;
+  background: rgba(255, 252, 246, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.repo-link:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 248, 238, 0.92);
+  box-shadow: var(--shadow-hard);
+}
+
+.repo-link:focus-visible {
+  outline: 3px solid rgba(191, 92, 54, 0.24);
+  outline-offset: 3px;
+}
+
+.repo-link__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  background: rgba(49, 37, 27, 0.08);
+}
+
+.repo-link__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+.repo-link__text {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(280px, 380px);
@@ -511,6 +572,10 @@ code {
 @media (max-width: 640px) {
   .page-shell {
     width: min(100% - 20px, 640px);
+  }
+
+  .repo-link {
+    width: 100%;
   }
 
   .score-strip {
