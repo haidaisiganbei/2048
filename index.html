@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2048 MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="hero-kicker">Swipe. Merge. Repeat.</p>
+          <h1>2048</h1>
+          <p class="hero-description">
+            经典 4x4 规则，键盘和滑动都能即刻开玩。把数字推到 2048，再决定要不要继续冲高分。
+          </p>
+        </div>
+
+        <div class="score-strip" aria-label="游戏信息">
+          <section class="score-box" aria-labelledby="score-label">
+            <span class="score-label" id="score-label">Score</span>
+            <strong class="score-value" id="score">0</strong>
+          </section>
+          <section class="score-box" aria-labelledby="best-label">
+            <span class="score-label" id="best-label">Best</span>
+            <strong class="score-value" id="best">0</strong>
+          </section>
+          <button class="action-button action-button--primary" id="restart-button" type="button">
+            Restart
+          </button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="game-column" aria-labelledby="game-board-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Classic Board</p>
+              <h2 id="game-board-title">4x4 Puzzle Surface</h2>
+            </div>
+            <p class="section-copy">方向键可直接控制；在手机上，直接在棋盘内滑动即可。</p>
+          </div>
+
+          <div class="board-card">
+            <div class="board-meta">
+              <p>有效移动后才会生成新块</p>
+              <p>达成 2048 会弹出继续提示</p>
+            </div>
+            <div
+              class="board"
+              id="board"
+              tabindex="0"
+              role="application"
+              aria-label="2048 游戏棋盘，支持方向键与滑动操作"
+            >
+              <div class="board-background" id="board-background" aria-hidden="true"></div>
+              <div class="tile-layer" id="tile-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="info-column" aria-labelledby="tips-title">
+          <section class="info-block">
+            <p class="section-kicker">Controls</p>
+            <h2 id="tips-title">怎么玩</h2>
+            <ul class="info-list">
+              <li>桌面端：使用 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></li>
+              <li>移动端：在棋盘区域内滑动</li>
+              <li>Best 会保存在浏览器的 <code>localStorage</code></li>
+            </ul>
+          </section>
+
+          <section class="info-block info-block--contrast">
+            <p class="section-kicker">Round Rules</p>
+            <h2>本局说明</h2>
+            <p>
+              刷新页面会重新开局；最高分会保留。只要还存在空格或可合并对，就不会判负。
+            </p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div
+      class="status-overlay is-hidden"
+      id="status-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="status-title"
+      aria-describedby="status-description"
+    >
+      <div class="status-panel">
+        <p class="status-kicker" id="status-kicker"></p>
+        <h2 id="status-title"></h2>
+        <p id="status-description"></p>
+        <div class="status-actions" id="status-actions"></div>
+      </div>
+    </div>
+
+    <p class="sr-only" id="live-region" aria-live="polite"></p>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
